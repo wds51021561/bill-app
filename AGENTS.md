@@ -46,6 +46,7 @@ data/             SQLite 数据库（不提交，已在 .gitignore 中）
 - 所有 handler 类单独导出，通过 `src/main/handlers/index.ts` 自动发现 — 无需手动注册。
 - 返回数据前使用 `BaseHandler.ts` 中的 `toPlain()` 序列化实体对象。
 - 本项目未配置测试框架，无测试。
+- 所有页面无特殊要求时铺满窗口：使用 `common.css` 中全局定义的 `.page-container` 类（flex 列布局 + 全高），每个页面根元素统一用 `<div class="page-container">`，无需额外 scoped 样式。`max-width` 全局未设置，表格通过 `.arco-table` 规则自动填充剩余高度。
 
 ## 注意事项
 
