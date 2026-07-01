@@ -1,7 +1,7 @@
 import { IpcHandler, toPlain } from './BaseHandler'
 import { IpcRequest, IpcResponse, IpcStatus, IpcType } from '@shared/types'
-import { getDataSource } from '../database'
-import { Asset } from '../entities/Asset'
+import { getDataSource } from '../../database'
+import { Asset } from '../../entities/Asset'
 
 export class AssetCreateHandler implements IpcHandler {
     readonly operation = IpcType.ASSET_CREATE

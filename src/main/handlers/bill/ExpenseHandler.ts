@@ -1,11 +1,11 @@
 import { IpcHandler, toPlain } from './BaseHandler'
 import { IpcRequest, IpcResponse, IpcStatus, IpcType } from '@shared/types'
-import { getDataSource } from '../database'
-import { Expense } from '../entities/Expense'
-import { Account } from '../entities/Account'
-import { AccountBalance } from '../entities/AccountBalance'
-import { ExpenseCategory } from '../entities/ExpenseCategory'
-import { Asset } from '../entities/Asset'
+import { getDataSource } from '../../database'
+import { Expense } from '../../entities/Expense'
+import { Account } from '../../entities/Account'
+import { AccountBalance } from '../../entities/AccountBalance'
+import { ExpenseCategory } from '../../entities/ExpenseCategory'
+import { Asset } from '../../entities/Asset'
 import * as XLSX from 'xlsx'
 
 export class ExpenseCreateHandler implements IpcHandler {

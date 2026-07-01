@@ -1,10 +1,10 @@
 import { IpcHandler, toPlain } from './BaseHandler'
 import { IpcRequest, IpcResponse, IpcStatus, IpcType } from '@shared/types'
-import { getDataSource } from '../database'
-import { ExpenseCategory } from '../entities/ExpenseCategory'
+import { getDataSource } from '../../database'
+import { Account } from '../../entities/Account'
 
-export class ExpenseCategoryCreateHandler implements IpcHandler {
-    readonly operation = IpcType.EXPENSE_CATEGORY_CREATE
+export class AccountCreateHandler implements IpcHandler {
+    readonly operation = IpcType.ACCOUNT_CREATE
 
     async handle(request: IpcRequest): Promise<IpcResponse> {
         try {
@@ -13,54 +13,54 @@ export class ExpenseCategoryCreateHandler implements IpcHandler {
                 sort_order?: number
             }
             const dataSource = getDataSource()
-            const repo = dataSource.getRepository(ExpenseCategory)
-            const category = repo.create({ name, sort_order: sort_order || 0 })
-            const saved = await repo.save(category)
+            const repo = dataSource.getRepository(Account)
+            const account = repo.create({ name, sort_order: sort_order || 0 })
+            const saved = await repo.save(account)
             return {
                 status: IpcStatus.SUCCESS,
-                message: '创建类别成功',
+                message: '创建账户成功',
                 data: toPlain(saved)
             }
         } catch (error) {
             return {
                 status: IpcStatus.ERROR,
-                message: '创建类别失败',
+                message: '创建账户失败',
                 error: error instanceof Error ? error.message : String(error)
             }
         }
     }
 }
 
-export class ExpenseCategoryDeleteHandler implements IpcHandler {
-    readonly operation = IpcType.EXPENSE_CATEGORY_DELETE
+export class AccountDeleteHandler implements IpcHandler {
+    readonly operation = IpcType.ACCOUNT_DELETE
 
     async handle(request: IpcRequest): Promise<IpcResponse> {
         try {
             const { id } = request.payload as { id: number }
             const dataSource = getDataSource()
-            const repo = dataSource.getRepository(ExpenseCategory)
+            const repo = dataSource.getRepository(Account)
             const result = await repo.delete(id)
             if (result.affected === 0) {
-                return { status: IpcStatus.NOT_FOUND, message: '类别不存在' }
+                return { status: IpcStatus.NOT_FOUND, message: '账户不存在' }
             }
-            return { status: IpcStatus.SUCCESS, message: '删除类别成功' }
+            return { status: IpcStatus.SUCCESS, message: '删除账户成功' }
         } catch (error) {
             return {
                 status: IpcStatus.ERROR,
-                message: '删除类别失败',
+                message: '删除账户失败',
                 error: error instanceof Error ? error.message : String(error)
             }
         }
     }
 }
 
-export class ExpenseCategoryFindAllHandler implements IpcHandler {
-    readonly operation = IpcType.EXPENSE_CATEGORY_FIND_ALL
+export class AccountFindAllHandler implements IpcHandler {
+    readonly operation = IpcType.ACCOUNT_FIND_ALL
 
     async handle(): Promise<IpcResponse> {
         try {
             const dataSource = getDataSource()
-            const repo = dataSource.getRepository(ExpenseCategory)
+            const repo = dataSource.getRepository(Account)
             const data = await repo.find({ order: { sort_order: 'ASC' } })
             return {
                 status: IpcStatus.SUCCESS,

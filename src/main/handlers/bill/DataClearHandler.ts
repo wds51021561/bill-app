@@ -1,11 +1,11 @@
 import { IpcHandler } from './BaseHandler'
 import { IpcResponse, IpcStatus, IpcType } from '@shared/types'
-import { getDataSource } from '../database'
-import { Expense } from '../entities/Expense'
-import { AccountBalance } from '../entities/AccountBalance'
-import { Account } from '../entities/Account'
-import { ExpenseCategory } from '../entities/ExpenseCategory'
-import { Asset } from '../entities/Asset'
+import { getDataSource } from '../../database'
+import { Expense } from '../../entities/Expense'
+import { AccountBalance } from '../../entities/AccountBalance'
+import { Account } from '../../entities/Account'
+import { ExpenseCategory } from '../../entities/ExpenseCategory'
+import { Asset } from '../../entities/Asset'
 
 export class DataClearAllHandler implements IpcHandler {
     readonly operation = IpcType.DATA_CLEAR_ALL

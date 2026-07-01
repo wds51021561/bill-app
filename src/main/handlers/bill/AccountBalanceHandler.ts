@@ -1,8 +1,8 @@
 import { IpcHandler, toPlain } from './BaseHandler'
 import { IpcRequest, IpcResponse, IpcStatus, IpcType } from '@shared/types'
-import { getDataSource } from '../database'
-import { AccountBalance } from '../entities/AccountBalance'
-import { Account } from '../entities/Account'
+import { getDataSource } from '../../database'
+import { AccountBalance } from '../../entities/AccountBalance'
+import { Account } from '../../entities/Account'
 
 export class AccountBalanceSaveHandler implements IpcHandler {
     readonly operation = IpcType.ACCOUNT_BALANCE_SAVE
