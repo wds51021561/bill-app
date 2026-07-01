@@ -5,6 +5,9 @@ import BookkeepingAccountBalance from '@renderer/view/bookkeeping/AccountBalance
 import BookkeepingCategory from '@renderer/view/bookkeeping/Category.vue'
 import BookkeepingAsset from '@renderer/view/bookkeeping/Asset.vue'
 import BookkeepingAccount from '@renderer/view/bookkeeping/Account.vue'
+import RecordList from '@renderer/view/record/RecordList.vue'
+import RecordArchived from '@renderer/view/record/RecordArchived.vue'
+import RecordWorkflowConfig from '@renderer/view/record/RecordWorkflowConfig.vue'
 
 import type { RouteRecordRaw } from 'vue-router'
 
@@ -45,6 +48,21 @@ const routes: RouteRecordRaw[] = [
         path: '/bookkeeping/asset',
         component: BookkeepingAsset,
         meta: { title: '数码资产', icon: '📱', group: 'bookkeeping' }
+    },
+    {
+        path: '/record',
+        component: RecordList,
+        meta: { title: '流程记录', icon: '📋', group: 'record' }
+    },
+    {
+        path: '/record/archived',
+        component: RecordArchived,
+        meta: { title: '归档记录', icon: '📦', group: 'record' }
+    },
+    {
+        path: '/record/workflow',
+        component: RecordWorkflowConfig,
+        meta: { title: '流程配置', icon: '⚙️', group: 'record' }
     }
 ]
 

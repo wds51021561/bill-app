@@ -6,6 +6,10 @@ export { accountBalanceIpc } from './accountBalance'
 export { accountIpc } from './account'
 export { expenseCategoryIpc } from './expenseCategory'
 export { assetIpc } from './asset'
+export { recordWorkflowIpc } from './recordWorkflow'
+export { recordSegmentIpc } from './recordSegment'
+export { recordIpc } from './record'
+export { recordLogIpc } from './recordLog'
 
 export const dataClearAll = async (
     param?: any,

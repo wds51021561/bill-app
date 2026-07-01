@@ -86,27 +86,15 @@ const collapsed = ref(true)
     font-size: 14px;
     background: var(--color-bg-3);
 }
-.layout-demo :deep(.arco-layout-footer),
 .layout-demo :deep(.arco-layout-content) {
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    overflow: auto;
+}
+.layout-demo :deep(.arco-layout-footer) {
     color: var(--color-white);
     font-size: 16px;
     font-stretch: condensed;
     text-align: center;
-}
-#app {
-    min-height: 100vh;
-    margin: 0;
-    padding: 0;
-}
-html,
-body,
-#app {
-    margin: 0;
-    padding: 0;
-    width: 100%;
-    height: 100%;
 }
 </style>

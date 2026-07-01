@@ -18,7 +18,8 @@ interface GroupTitleMap {
 }
 
 const groupTitles: GroupTitleMap = {
-    bookkeeping: '记账'
+    bookkeeping: '记账',
+    record: '记录'
 }
 
 export function generateMenuFromRoutes(routes: readonly RouteRecordRaw[]): MenuGroup[] {

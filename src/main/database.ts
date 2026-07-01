@@ -7,6 +7,10 @@ import { AccountBalance } from './entities/AccountBalance'
 import { Account } from './entities/Account'
 import { ExpenseCategory } from './entities/ExpenseCategory'
 import { Asset } from './entities/Asset'
+import { TfRecordWorkflow } from './entities/TfRecordWorkflow'
+import { TfRecordWorkflowSegment } from './entities/TfRecordWorkflowSegment'
+import { TfRecord } from './entities/TfRecord'
+import { TfRecordLog } from './entities/TfRecordLog'
 
 function getDbPath(): string {
     const dir = is.dev ? process.cwd() : path.dirname(app.getPath('exe'))
@@ -18,7 +22,17 @@ const dbPath = getDbPath()
 export const AppDataSource = new DataSource({
     type: 'sqlite',
     database: dbPath,
-    entities: [Expense, AccountBalance, Account, ExpenseCategory, Asset],
+    entities: [
+        Expense,
+        AccountBalance,
+        Account,
+        ExpenseCategory,
+        Asset,
+        TfRecordWorkflow,
+        TfRecordWorkflowSegment,
+        TfRecord,
+        TfRecordLog
+    ],
     synchronize: true,
     logging: false
 })

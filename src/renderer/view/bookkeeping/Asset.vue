@@ -193,24 +193,3 @@ onMounted(() => {
         </a-modal>
     </div>
 </template>
-
-<style scoped>
-.page-container {
-    padding: 20px;
-    max-width: 1000px;
-    margin: 0 auto;
-}
-.page-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 20px;
-}
-.page-header h1 {
-    margin: 0;
-    font-size: 1.5rem;
-}
-.filter-bar {
-    margin-bottom: 16px;
-}
-</style>
