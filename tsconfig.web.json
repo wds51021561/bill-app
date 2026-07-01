@@ -6,6 +6,7 @@
     "src/shared/**/*"
   ],
   "compilerOptions": {
+    "ignoreDeprecations": "6.0",
     "composite": true,
     "baseUrl": ".",
     "paths": {

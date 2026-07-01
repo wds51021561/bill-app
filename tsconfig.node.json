@@ -7,6 +7,7 @@
     "src/shared/**/*"
   ],
   "compilerOptions": {
+    "ignoreDeprecations": "6.0",
     "composite": true,
     "types": ["electron-vite/node"],
     "experimentalDecorators": true,
