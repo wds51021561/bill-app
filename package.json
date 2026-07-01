@@ -1,0 +1,85 @@
+{
+  "name": "bill-app",
+  "version": "1.0.0",
+  "description": "记账管理应用",
+  "main": "./out/main/index.js",
+  "author": "",
+  "license": "MIT",
+  "homepage": "",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "npm run typecheck && electron-vite build",
+    "build:win": "npm run build && electron-builder --win",
+    "lint": "eslint . --cache",
+    "typecheck": "npm run typecheck:node && npm run typecheck:web",
+    "typecheck:node": "tsc --noEmit -p tsconfig.node.json --composite false",
+    "typecheck:web": "vue-tsc --noEmit -p tsconfig.web.json --composite false",
+    "format": "prettier --write \"src/**/*.{ts,vue,css,less}\""
+  },
+  "dependencies": {
+    "@electron-toolkit/preload": "^3.0.2",
+    "@electron-toolkit/utils": "^4.0.0",
+    "better-sqlite3": "^12.5.0",
+    "sqlite3": "^5.1.7",
+    "typeorm": "^0.3.28",
+    "vue-router": "^4.6.4",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "@arco-design/web-vue": "^2.57.0",
+    "@electron-toolkit/eslint-config-prettier": "3.0.0",
+    "@electron-toolkit/eslint-config-ts": "^3.1.0",
+    "@electron-toolkit/tsconfig": "^2.0.0",
+    "@electron/rebuild": "^3.7.2",
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/node": "^22.19.1",
+    "@vitejs/plugin-vue": "^6.0.2",
+    "electron": "^39.2.6",
+    "electron-builder": "^26.0.12",
+    "electron-rebuild": "^3.2.9",
+    "electron-vite": "^5.0.0",
+    "eslint": "^9.39.1",
+    "eslint-plugin-vue": "^10.6.2",
+    "less": "^4.5.1",
+    "prettier": "^3.7.4",
+    "typescript": "^5.9.3",
+    "vite": "^7.2.6",
+    "vue": "^3.5.25",
+    "vue-eslint-parser": "^10.2.0",
+    "vue-tsc": "^3.1.6"
+  },
+  "build": {
+    "appId": "com.electron.bill-app",
+    "productName": "Bill App",
+    "directories": {
+      "buildResources": "build"
+    },
+    "files": [
+      "!**/.vscode/*",
+      "!src/*",
+      "!electron.vite.config.*",
+      "!{.eslintignore,.eslintrc,.prettierignore,.prettierrc,.npmrc,.gitignore}",
+      "!{tsconfig.json,tsconfig.node.json,tsconfig.web.json}",
+      "!{dev-app-update.yml,CHANGELOG.md,README.md}",
+      "!{env.d.ts,.env.*}",
+      "!{AGENTS.md}"
+    ],
+    "asarUnpack": [
+      "resources/**"
+    ],
+    "win": {
+      "executableName": "bill-app",
+      "targets": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    },
+    "electronDownload": {
+      "mirror": "https://npmmirror.com/mirrors/electron/"
+    }
+  }
+}
