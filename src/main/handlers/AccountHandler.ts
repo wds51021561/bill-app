@@ -4,75 +4,75 @@ import { getDataSource } from '../database'
 import { Account } from '../entities/Account'
 
 export class AccountCreateHandler implements IpcHandler {
-  readonly operation = IpcType.ACCOUNT_CREATE
+    readonly operation = IpcType.ACCOUNT_CREATE
 
-  async handle(request: IpcRequest): Promise<IpcResponse> {
-    try {
-      const { name, sort_order } = request.payload as {
-        name: string
-        sort_order?: number
-      }
-      const dataSource = getDataSource()
-      const repo = dataSource.getRepository(Account)
-      const account = repo.create({ name, sort_order: sort_order || 0 })
-      const saved = await repo.save(account)
-      return {
-        status: IpcStatus.SUCCESS,
-        message: '创建账户成功',
-        data: toPlain(saved)
-      }
-    } catch (error) {
-      return {
-        status: IpcStatus.ERROR,
-        message: '创建账户失败',
-        error: error instanceof Error ? error.message : String(error)
-      }
+    async handle(request: IpcRequest): Promise<IpcResponse> {
+        try {
+            const { name, sort_order } = request.payload as {
+                name: string
+                sort_order?: number
+            }
+            const dataSource = getDataSource()
+            const repo = dataSource.getRepository(Account)
+            const account = repo.create({ name, sort_order: sort_order || 0 })
+            const saved = await repo.save(account)
+            return {
+                status: IpcStatus.SUCCESS,
+                message: '创建账户成功',
+                data: toPlain(saved)
+            }
+        } catch (error) {
+            return {
+                status: IpcStatus.ERROR,
+                message: '创建账户失败',
+                error: error instanceof Error ? error.message : String(error)
+            }
+        }
     }
-  }
 }
 
 export class AccountDeleteHandler implements IpcHandler {
-  readonly operation = IpcType.ACCOUNT_DELETE
+    readonly operation = IpcType.ACCOUNT_DELETE
 
-  async handle(request: IpcRequest): Promise<IpcResponse> {
-    try {
-      const { id } = request.payload as { id: number }
-      const dataSource = getDataSource()
-      const repo = dataSource.getRepository(Account)
-      const result = await repo.delete(id)
-      if (result.affected === 0) {
-        return { status: IpcStatus.NOT_FOUND, message: '账户不存在' }
-      }
-      return { status: IpcStatus.SUCCESS, message: '删除账户成功' }
-    } catch (error) {
-      return {
-        status: IpcStatus.ERROR,
-        message: '删除账户失败',
-        error: error instanceof Error ? error.message : String(error)
-      }
+    async handle(request: IpcRequest): Promise<IpcResponse> {
+        try {
+            const { id } = request.payload as { id: number }
+            const dataSource = getDataSource()
+            const repo = dataSource.getRepository(Account)
+            const result = await repo.delete(id)
+            if (result.affected === 0) {
+                return { status: IpcStatus.NOT_FOUND, message: '账户不存在' }
+            }
+            return { status: IpcStatus.SUCCESS, message: '删除账户成功' }
+        } catch (error) {
+            return {
+                status: IpcStatus.ERROR,
+                message: '删除账户失败',
+                error: error instanceof Error ? error.message : String(error)
+            }
+        }
     }
-  }
 }
 
 export class AccountFindAllHandler implements IpcHandler {
-  readonly operation = IpcType.ACCOUNT_FIND_ALL
+    readonly operation = IpcType.ACCOUNT_FIND_ALL
 
-  async handle(): Promise<IpcResponse> {
-    try {
-      const dataSource = getDataSource()
-      const repo = dataSource.getRepository(Account)
-      const data = await repo.find({ order: { sort_order: 'ASC' } })
-      return {
-        status: IpcStatus.SUCCESS,
-        message: '查询成功',
-        data: toPlain(data)
-      }
-    } catch (error) {
-      return {
-        status: IpcStatus.ERROR,
-        message: '查询失败',
-        error: error instanceof Error ? error.message : String(error)
-      }
+    async handle(): Promise<IpcResponse> {
+        try {
+            const dataSource = getDataSource()
+            const repo = dataSource.getRepository(Account)
+            const data = await repo.find({ order: { sort_order: 'ASC' } })
+            return {
+                status: IpcStatus.SUCCESS,
+                message: '查询成功',
+                data: toPlain(data)
+            }
+        } catch (error) {
+            return {
+                status: IpcStatus.ERROR,
+                message: '查询失败',
+                error: error instanceof Error ? error.message : String(error)
+            }
+        }
     }
-  }
 }

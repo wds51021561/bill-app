@@ -8,8 +8,8 @@ export { expenseCategoryIpc } from './expenseCategory'
 export { assetIpc } from './asset'
 
 export const dataClearAll = async (
-  param?: any,
-  success?: (resp: IpcResponse) => void,
-  errTip?: string,
-  fail?: (resp: IpcResponse) => void
+    param?: any,
+    success?: (resp: IpcResponse) => void,
+    errTip?: string,
+    fail?: (resp: IpcResponse) => void
 ): Promise<void> => await sendIpc(IpcType.DATA_CLEAR_ALL, param, success, errTip, fail)
