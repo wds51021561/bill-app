@@ -185,7 +185,7 @@ onMounted(() => {
                     <a-input-number v-model="form.price" :precision="0" />
                 </a-form-item>
                 <a-form-item label="状态">
-                    <a-select v-model="form.status">
+                    <a-select v-model="form.status" allow-clear>
                         <a-option v-for="s in statusOptions" :key="s" :value="s">{{ s }}</a-option>
                     </a-select>
                 </a-form-item>

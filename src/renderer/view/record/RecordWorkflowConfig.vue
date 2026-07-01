@@ -25,7 +25,7 @@ const loading = ref(false)
 
 const showWfModal = ref(false)
 const editingWf = ref(false)
-const wfForm = ref<{ id: number; name: string; icon: string }>({ id: 0, name: '', icon: '' })
+const wfForm = ref<{ id?: number; name: string; icon: string }>({ name: '', icon: '' })
 
 const showSegmentModal = ref(false)
 const currentWorkflow = ref<WorkflowItem | null>(null)
@@ -56,9 +56,52 @@ const loadWorkflows = async (): Promise<void> => {
     loading.value = false
 }
 
+const commonIcons = [
+    '📋',
+    '📝',
+    '✅',
+    '🔄',
+    '📊',
+    '📁',
+    '📄',
+    '🔍',
+    '📌',
+    '🚀',
+    '⭐',
+    '💡',
+    '🏗️',
+    '🔧',
+    '📎',
+    '📨',
+    '📤',
+    '🔔',
+    '🗂️',
+    '🏁',
+    '⏳',
+    '🎯',
+    '📅',
+    '🔐',
+    '👤',
+    '👥',
+    '📈',
+    '💰',
+    '🛡️',
+    '🔗',
+    '📦',
+    '🖊️',
+    '✉️',
+    '❤️',
+    '💎',
+    '🎨',
+    '🌐',
+    '⚡',
+    '🎉',
+    '🔖'
+]
+
 const openAddWf = (): void => {
     editingWf.value = false
-    wfForm.value = { id: 0, name: '', icon: '' }
+    wfForm.value = { name: '', icon: '📋' }
     showWfModal.value = true
 }
 
@@ -238,7 +281,17 @@ onMounted(() => {
                     <a-input v-model="wfForm.name" placeholder="流程名称" />
                 </a-form-item>
                 <a-form-item label="图标">
-                    <a-input v-model="wfForm.icon" placeholder="emoji 图标" />
+                    <div class="icon-grid">
+                        <div
+                            v-for="ico in commonIcons"
+                            :key="ico"
+                            class="icon-item"
+                            :class="{ selected: wfForm.icon === ico }"
+                            @click="wfForm.icon = ico"
+                        >
+                            {{ ico }}
+                        </div>
+                    </div>
                 </a-form-item>
             </a-form>
         </a-modal>
@@ -309,3 +362,33 @@ onMounted(() => {
         </a-modal>
     </div>
 </template>
+
+<style scoped>
+.icon-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(52px, 1fr));
+    gap: 6px;
+    width: 100%;
+}
+
+.icon-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    padding: 6px 0;
+    border: 2px solid transparent;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.icon-item:hover {
+    background: var(--color-fill-2);
+}
+
+.icon-item.selected {
+    border-color: var(--color-primary);
+    background: var(--color-primary-light-1);
+}
+</style>

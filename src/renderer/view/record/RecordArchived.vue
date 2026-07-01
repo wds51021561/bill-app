@@ -131,6 +131,7 @@ onMounted(() => {
                 v-model="filterWorkflowId"
                 style="width: 160px"
                 placeholder="选择流程"
+                allow-clear
                 @change="loadRecords"
             >
                 <a-option v-for="wf in workflows" :key="wf.id" :value="wf.id"

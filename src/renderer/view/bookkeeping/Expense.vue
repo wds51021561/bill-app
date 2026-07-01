@@ -286,7 +286,7 @@ onMounted(() => {
                     <a-date-picker v-model="form.date" placeholder="选择日期" />
                 </a-form-item>
                 <a-form-item label="类别">
-                    <a-select v-model="form.category" placeholder="选择类别">
+                    <a-select v-model="form.category" placeholder="选择类别" allow-clear>
                         <a-option v-for="c in categories" :key="c.name" :value="c.name">{{
                             c.name
                         }}</a-option>

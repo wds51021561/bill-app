@@ -36,11 +36,13 @@ const filteredData = computed(() => {
 })
 
 const columns = computed(() => {
-    const cols: any[] = [{ title: '日期', dataIndex: 'date', width: 110 }]
+    const cols: any[] = [
+        { title: '日期', dataIndex: 'date', width: 110 },
+        { title: '合计', dataIndex: '_total', width: 120 }
+    ]
     for (const name of accountNames.value) {
         cols.push({ title: name, dataIndex: name, width: 120 })
     }
-    cols.push({ title: '合计', dataIndex: '_total', width: 120 })
     cols.push({
         title: '操作',
         slotName: 'actions',

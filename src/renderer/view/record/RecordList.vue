@@ -245,6 +245,7 @@ onMounted(() => {
                     v-model="filterWorkflowId"
                     style="width: 160px"
                     placeholder="选择流程"
+                    allow-clear
                     @change="loadRecords"
                 >
                     <a-option v-for="wf in workflows" :key="wf.id" :value="wf.id"
@@ -300,7 +301,7 @@ onMounted(() => {
         <a-modal v-model:visible="showAddModal" title="新增记录" @ok="handleAdd">
             <a-form :model="addForm" layout="vertical">
                 <a-form-item label="流程类型">
-                    <a-select v-model="addForm.workflow_id" @change="onWorkflowChange">
+                    <a-select v-model="addForm.workflow_id" allow-clear @change="onWorkflowChange">
                         <a-option v-for="wf in workflows" :key="wf.id" :value="wf.id"
                             >{{ wf.icon }} {{ wf.name }}</a-option
                         >
@@ -318,7 +319,7 @@ onMounted(() => {
         <a-modal v-model:visible="showJumpModal" title="跳转状态" @ok="handleJump">
             <a-form :model="{ segment_id: jumpTargetId }" layout="vertical">
                 <a-form-item label="目标状态">
-                    <a-select v-model="jumpTargetId">
+                    <a-select v-model="jumpTargetId" allow-clear>
                         <a-option
                             v-for="seg in jumpRecord
                                 ? allSegments[jumpRecord.workflow_id] || []
