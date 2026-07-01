@@ -1,126 +1,138 @@
 <script setup lang="ts">
-import { ref, onMounted, computed } from 'vue'
-import { accountBalanceIpc } from '@renderer/api/ipc'
-import type { IpcResponse } from '@shared/types'
-import { Notification } from '@arco-design/web-vue'
+import { ref, onMounted, computed } from "vue";
+import { accountBalanceIpc } from "@renderer/api/ipc";
+import type { IpcResponse } from "@shared/types";
+import { Notification } from "@arco-design/web-vue";
 
 interface MonthData {
-  date: string
-  accounts: { name: string; amount: number }[]
+  date: string;
+  accounts: { name: string; amount: number }[];
 }
 
-const monthData = ref<MonthData[]>([])
-const accountNames = ref<string[]>([])
-const loading = ref(false)
-const showModal = ref(false)
-const isEdit = ref(false)
+const monthData = ref<MonthData[]>([]);
+const accountNames = ref<string[]>([]);
+const loading = ref(false);
+const showModal = ref(false);
+const isEdit = ref(false);
 
-const formDate = ref('')
-const formAccounts = ref<Record<string, number>>({})
+const formDate = ref("");
+const formAccounts = ref<Record<string, number>>({});
 
-const filterStart = ref('')
-const filterEnd = ref('')
+const filterStart = ref("");
+const filterEnd = ref("");
 
-const formModel = computed(() => ({ date: formDate.value, ...formAccounts.value }))
+const formModel = computed(() => ({
+  date: formDate.value,
+  ...formAccounts.value,
+}));
 
 const filteredData = computed(() => {
   return monthData.value.filter((item) => {
-    const m = item.date.slice(0, 7)
-    if (filterStart.value && m < filterStart.value) return false
-    if (filterEnd.value && m > filterEnd.value) return false
-    return true
-  })
-})
+    const m = item.date.slice(0, 7);
+    if (filterStart.value && m < filterStart.value) return false;
+    if (filterEnd.value && m > filterEnd.value) return false;
+    return true;
+  });
+});
 
 const columns = computed(() => {
-  const cols: any[] = [{ title: '日期', dataIndex: 'date', width: 110 }]
+  const cols: any[] = [{ title: "日期", dataIndex: "date", width: 110 }];
   for (const name of accountNames.value) {
-    cols.push({ title: name, dataIndex: name, width: 120 })
+    cols.push({ title: name, dataIndex: name, width: 120 });
   }
-  cols.push({ title: '合计', dataIndex: '_total', width: 120 })
-  cols.push({ title: '操作', slotName: 'actions', width: 120, fixed: 'right' })
-  return cols
-})
+  cols.push({ title: "合计", dataIndex: "_total", width: 120 });
+  cols.push({ title: "操作", slotName: "actions", width: 120, fixed: "right" });
+  return cols;
+});
 
 const getRowData = (item: MonthData): Record<string, any> => {
-  const row: Record<string, any> = { date: item.date }
-  let total = 0
+  const row: Record<string, any> = { date: item.date };
+  let total = 0;
   for (const acc of item.accounts) {
-    row[acc.name] = acc.amount
-    total += acc.amount
+    row[acc.name] = acc.amount;
+    total += acc.amount;
   }
-  row._total = total
-  return row
-}
+  row._total = total;
+  return row;
+};
 
-const tableData = computed(() => filteredData.value.map(getRowData))
+const tableData = computed(() => filteredData.value.map(getRowData));
 
 const loadData = async (): Promise<void> => {
-  loading.value = true
+  loading.value = true;
   await accountBalanceIpc.findAll(undefined, (resp: IpcResponse) => {
-    monthData.value = resp.data || []
-  })
-  await loadAccounts()
-  loading.value = false
-}
+    monthData.value = resp.data || [];
+  });
+  await loadAccounts();
+  loading.value = false;
+};
 
 const loadAccounts = async (): Promise<void> => {
   await accountBalanceIpc.findAccounts(undefined, (resp: IpcResponse) => {
-    accountNames.value = resp.data || []
-  })
-}
+    accountNames.value = resp.data || [];
+  });
+};
 
 const openAdd = (): void => {
-  isEdit.value = false
-  formDate.value = ''
-  formAccounts.value = {}
+  isEdit.value = false;
+  formDate.value = "";
+  formAccounts.value = {};
   for (const name of accountNames.value) {
-    formAccounts.value[name] = 0
+    formAccounts.value[name] = 0;
   }
-  showModal.value = true
-}
+  showModal.value = true;
+};
 
 const openEdit = (item: MonthData): void => {
-  isEdit.value = true
-  formDate.value = item.date
-  formAccounts.value = {}
+  isEdit.value = true;
+  formDate.value = item.date;
+  formAccounts.value = {};
   for (const acc of item.accounts) {
-    formAccounts.value[acc.name] = acc.amount
+    formAccounts.value[acc.name] = acc.amount;
   }
-  showModal.value = true
-}
+  showModal.value = true;
+};
 
 const handleSubmit = async (): Promise<void> => {
   if (!formDate.value) {
-    Notification.warning({ title: '请选择月份', content: '月份不能为空' })
-    return
+    Notification.warning({ title: "请选择月份", content: "月份不能为空" });
+    return;
   }
-  const accounts = Object.entries(formAccounts.value).map(([name, amount]) => ({ name, amount }))
+  const accounts = Object.entries(formAccounts.value).map(([name, amount]) => ({
+    name,
+    amount,
+  }));
   await accountBalanceIpc.save(
-    { date: String(formDate.value || '') + '-01', accounts: accounts.map(a => ({ name: String(a.name), amount: Number(a.amount) })) },
-    async () => {
-      Notification.success('保存成功')
-      showModal.value = false
-      await loadData()
+    {
+      date: String(formDate.value || "") + "-01",
+      accounts: accounts.map((a) => ({
+        name: String(a.name),
+        amount: Number(a.amount),
+      })),
     },
-    '保存失败'
-  )
-}
+    async () => {
+      Notification.success("保存成功");
+      showModal.value = false;
+      await loadData();
+    },
+    "保存失败",
+  );
+};
 
 const handleDelete = async (date: string): Promise<void> => {
   await accountBalanceIpc.deleteMonth(
     { date },
     async () => {
-      Notification.success('删除成功')
-      await loadData()
+      Notification.success("删除成功");
+      await loadData();
     },
-    '删除失败'
-  )
-}
+    "删除失败",
+  );
+};
 
 onMounted(() => {
-  loadData()
-})
+  loadData();
+});
 </script>
 
 <template>
@@ -139,7 +151,12 @@ onMounted(() => {
         style="width: 160px"
         allow-clear
       />
-      <a-month-picker v-model="filterEnd" placeholder="结束月份" style="width: 160px" allow-clear />
+      <a-month-picker
+        v-model="filterEnd"
+        placeholder="结束月份"
+        style="width: 160px"
+        allow-clear
+      />
     </div>
 
     <a-table
@@ -157,7 +174,10 @@ onMounted(() => {
           @click="openEdit(monthData.find((m) => m.date === record.date)!)"
           >编辑</a-button
         >
-        <a-popconfirm content="确认删除该月余额?" @ok="handleDelete(record.date)">
+        <a-popconfirm
+          content="确认删除该月余额?"
+          @ok="handleDelete(record.date)"
+        >
           <a-button type="text" status="danger" size="mini">删除</a-button>
         </a-popconfirm>
       </template>

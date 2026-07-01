@@ -1,78 +1,81 @@
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
-import { accountIpc, dataClearAll } from '@renderer/api/ipc'
-import type { IpcResponse } from '@shared/types'
-import { Notification } from '@arco-design/web-vue'
+import { ref, onMounted } from "vue";
+import { accountIpc, dataClearAll } from "@renderer/api/ipc";
+import type { IpcResponse } from "@shared/types";
+import { Notification } from "@arco-design/web-vue";
 
 interface AccountItem {
-  id: number
-  name: string
-  sort_order: number
-  created_at: string
+  id: number;
+  name: string;
+  sort_order: number;
+  created_at: string;
 }
 
-const accounts = ref<AccountItem[]>([])
-const loading = ref(false)
-const showModal = ref(false)
-const newName = ref('')
+const accounts = ref<AccountItem[]>([]);
+const loading = ref(false);
+const showModal = ref(false);
+const newName = ref("");
 
 const loadData = async (): Promise<void> => {
-  loading.value = true
+  loading.value = true;
   await accountIpc.findAll(undefined, (resp: IpcResponse) => {
-    accounts.value = resp.data || []
-  })
-  loading.value = false
-}
+    accounts.value = resp.data || [];
+  });
+  loading.value = false;
+};
 
 const handleAdd = async (): Promise<void> => {
   if (!newName.value.trim()) {
-    Notification.warning({ title: '请输入账户名称', content: '账户名称不能为空' })
-    return
+    Notification.warning({
+      title: "请输入账户名称",
+      content: "账户名称不能为空",
+    });
+    return;
   }
   await accountIpc.create(
     { name: newName.value.trim(), sort_order: accounts.value.length },
     async () => {
-      Notification.success('创建成功')
-      showModal.value = false
-      newName.value = ''
-      await loadData()
+      Notification.success("创建成功");
+      showModal.value = false;
+      newName.value = "";
+      await loadData();
     },
-    '创建失败'
-  )
-}
+    "创建失败",
+  );
+};
 
 const handleDelete = async (id: number): Promise<void> => {
   await accountIpc.delete(
     { id },
     async () => {
-      Notification.success('删除成功')
-      await loadData()
+      Notification.success("删除成功");
+      await loadData();
     },
-    '删除失败'
-  )
-}
+    "删除失败",
+  );
+};
 
 const handleClearAll = async (): Promise<void> => {
   await dataClearAll(
     undefined,
     async (resp: IpcResponse) => {
-      Notification.success(resp.message)
-      await loadData()
+      Notification.success(resp.message);
+      await loadData();
     },
-    '清空失败'
-  )
-}
+    "清空失败",
+  );
+};
 
 const columns = [
-  { title: 'ID', dataIndex: 'id', width: 60 },
-  { title: '账户名称', dataIndex: 'name', width: 200 },
-  { title: '排序', dataIndex: 'sort_order', width: 80 },
-  { title: '操作', slotName: 'actions', width: 100 }
-]
+  { title: "ID", dataIndex: "id", width: 60 },
+  { title: "账户名称", dataIndex: "name", width: 200 },
+  { title: "排序", dataIndex: "sort_order", width: 80 },
+  { title: "操作", slotName: "actions", width: 100 },
+];
 
 onMounted(() => {
-  loadData()
-})
+  loadData();
+});
 </script>
 
 <template>
@@ -80,7 +83,10 @@ onMounted(() => {
     <div class="page-header">
       <h1>🏦 账户管理</h1>
       <a-button type="primary" @click="showModal = true">新增账户</a-button>
-      <a-popconfirm content="确认清空所有记账数据？（消费记录、余额、账户、类别、资产）" @ok="handleClearAll">
+      <a-popconfirm
+        content="确认清空所有记账数据？（消费记录、余额、账户、类别、资产）"
+        @ok="handleClearAll"
+      >
         <a-button status="danger">清空数据</a-button>
       </a-popconfirm>
     </div>

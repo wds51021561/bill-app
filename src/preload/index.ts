@@ -1,23 +1,24 @@
-import { contextBridge, ipcRenderer } from 'electron'
-import { electronAPI } from '@electron-toolkit/preload'
-import type { IpcRequest, IpcResponse } from '@shared/types'
+import { contextBridge, ipcRenderer } from "electron";
+import { electronAPI } from "@electron-toolkit/preload";
+import type { IpcRequest, IpcResponse } from "@shared/types";
 
 const api = {
   sendRequest: <T = any>(request: IpcRequest): Promise<IpcResponse<T>> =>
-    ipcRenderer.invoke('api:request', request),
-  selectExcel: (): Promise<string | null> => ipcRenderer.invoke('dialog:selectExcel')
-}
+    ipcRenderer.invoke("api:request", request),
+  selectExcel: (): Promise<string | null> =>
+    ipcRenderer.invoke("dialog:selectExcel"),
+};
 
 if (process.contextIsolated) {
   try {
-    contextBridge.exposeInMainWorld('electron', electronAPI)
-    contextBridge.exposeInMainWorld('api', api)
+    contextBridge.exposeInMainWorld("electron", electronAPI);
+    contextBridge.exposeInMainWorld("api", api);
   } catch (error) {
-    console.error(error)
+    console.error(error);
   }
 } else {
   // @ts-ignore context isolation is disabled, directly assign to window
-  window.electron = electronAPI
+  window.electron = electronAPI;
   // @ts-ignore context isolation is disabled, directly assign to window
-  window.api = api
+  window.api = api;
 }

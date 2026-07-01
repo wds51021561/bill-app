@@ -1,23 +1,23 @@
 <script setup lang="ts">
-import { RouterView } from 'vue-router'
-import { ref, computed } from 'vue'
-import { router } from '@renderer/common/router'
-import { generateMenuFromRoutes } from '@renderer/common/util/menuUtil'
+import { RouterView } from "vue-router";
+import { ref, computed } from "vue";
+import { router } from "@renderer/common/router";
+import { generateMenuFromRoutes } from "@renderer/common/util/menuUtil";
 
 const onCollapse = (): void => {
-  collapsed.value = !collapsed.value
-}
+  collapsed.value = !collapsed.value;
+};
 const onClickMenuItem = (key: string): void => {
-  router.push(key)
-}
+  router.push(key);
+};
 
 const menuGroups = computed(() => {
-  return generateMenuFromRoutes(router.options.routes)
-})
+  return generateMenuFromRoutes(router.options.routes);
+});
 
-const SIDER_WIDTH = ref(76)
+const SIDER_WIDTH = ref(76);
 
-const collapsed = ref(true)
+const collapsed = ref(true);
 </script>
 
 <template>
@@ -36,7 +36,11 @@ const collapsed = ref(true)
           :style="{ width: '100%' }"
           @menu-item-click="onClickMenuItem"
         >
-          <a-sub-menu v-for="group in menuGroups" :key="group.key" :title="group.title">
+          <a-sub-menu
+            v-for="group in menuGroups"
+            :key="group.key"
+            :title="group.title"
+          >
             <a-menu-item v-for="item in group.items" :key="item.key">
               <template v-if="item.icon">{{ item.icon }} </template>
               {{ item.title }}

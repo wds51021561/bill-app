@@ -1,2 +1,2 @@
-export * from './entity'
-export * from './ipc'
+export * from "./entity";
+export * from "./ipc";
