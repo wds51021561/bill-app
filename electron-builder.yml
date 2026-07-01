@@ -1,25 +1,25 @@
 appId: com.electron.bill-app
 productName: Bill App
 directories:
-  buildResources: build
+    buildResources: build
 files:
-  - '!**/.vscode/*'
-  - '!src/*'
-  - '!electron.vite.config.*'
-  - '!{.eslintignore,.eslintrc,.prettierignore,.prettierrc,.npmrc,.gitignore}'
-  - '!{tsconfig.json,tsconfig.node.json,tsconfig.web.json}'
-  - '!{dev-app-update.yml,CHANGELOG.md,README.md}'
-  - '!{env.d.ts,.env.*}'
-  - '!{AGENTS.md}'
+    - '!**/.vscode/*'
+    - '!src/*'
+    - '!electron.vite.config.*'
+    - '!{.eslintignore,.eslintrc,.prettierignore,.prettierrc,.npmrc,.gitignore}'
+    - '!{tsconfig.json,tsconfig.node.json,tsconfig.web.json}'
+    - '!{dev-app-update.yml,CHANGELOG.md,README.md}'
+    - '!{env.d.ts,.env.*}'
+    - '!{AGENTS.md}'
 asarUnpack:
-  - resources/**
+    - resources/**
 win:
-  executableName: bill-app
-  target:
-    - nsis
-    - portable
+    executableName: bill-app
+    target:
+        - nsis
+        - portable
 nsis:
-  oneClick: false
-  allowToChangeInstallationDirectory: true
+    oneClick: false
+    allowToChangeInstallationDirectory: true
 electronDownload:
-  mirror: https://npmmirror.com/mirrors/electron/
+    mirror: https://npmmirror.com/mirrors/electron/
