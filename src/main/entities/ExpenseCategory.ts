@@ -1,16 +1,16 @@
-import { Entity, PrimaryGeneratedColumn, Column } from "typeorm";
+import { Entity, PrimaryGeneratedColumn, Column } from 'typeorm'
 
 @Entity()
 export class ExpenseCategory {
   @PrimaryGeneratedColumn()
-  id: number;
+  id: number
 
-  @Column({ type: "text", unique: true })
-  name: string;
+  @Column({ type: 'text', unique: true })
+  name: string
 
-  @Column({ type: "integer", default: 0 })
-  sort_order: number;
+  @Column({ type: 'integer', default: 0 })
+  sort_order: number
 
-  @Column({ type: "datetime", default: () => "CURRENT_TIMESTAMP" })
-  created_at: Date;
+  @Column({ type: 'datetime', default: () => 'CURRENT_TIMESTAMP' })
+  created_at: Date
 }

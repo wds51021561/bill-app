@@ -1,12 +1,12 @@
-import { ElectronAPI } from "@electron-toolkit/preload";
-import type { IpcRequest, IpcResponse } from "@shared/types";
+import { ElectronAPI } from '@electron-toolkit/preload'
+import type { IpcRequest, IpcResponse } from '@shared/types'
 
 declare global {
   interface Window {
-    electron: ElectronAPI;
+    electron: ElectronAPI
     api: {
-      sendRequest: <T = any>(request: IpcRequest) => Promise<IpcResponse<T>>;
-      selectExcel: () => Promise<string | null>;
-    };
+      sendRequest: <T = any>(request: IpcRequest) => Promise<IpcResponse<T>>
+      selectExcel: () => Promise<string | null>
+    }
   }
 }

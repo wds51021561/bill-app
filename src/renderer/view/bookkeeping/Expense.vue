@@ -1,215 +1,213 @@
 <script setup lang="ts">
-import { ref, onMounted } from "vue";
-import { expenseIpc, expenseCategoryIpc } from "@renderer/api/ipc";
-import type { IpcResponse } from "@shared/types";
-import { Notification } from "@arco-design/web-vue";
+import { ref, onMounted } from 'vue'
+import { expenseIpc, expenseCategoryIpc } from '@renderer/api/ipc'
+import type { IpcResponse } from '@shared/types'
+import { Notification } from '@arco-design/web-vue'
 
 interface ExpenseItem {
-  id: number;
-  month_date: string;
-  date: string;
-  category: string;
-  name: string;
-  amount: number;
-  remark: string | null;
-  flag: string | null;
-  created_at: string;
+  id: number
+  month_date: string
+  date: string
+  category: string
+  name: string
+  amount: number
+  remark: string | null
+  flag: string | null
+  created_at: string
 }
 
 interface CategoryItem {
-  id: number;
-  name: string;
+  id: number
+  name: string
 }
 
-const expenses = ref<ExpenseItem[]>([]);
-const categories = ref<CategoryItem[]>([]);
-const loading = ref(false);
-const showModal = ref(false);
-const isEdit = ref(false);
+const expenses = ref<ExpenseItem[]>([])
+const categories = ref<CategoryItem[]>([])
+const loading = ref(false)
+const showModal = ref(false)
+const isEdit = ref(false)
 
-const filterMonth = ref("");
-const filterCategory = ref("");
+const filterMonth = ref('')
+const filterCategory = ref('')
 
 const form = ref({
   id: 0,
-  month_date: "",
-  date: "",
-  category: "",
-  name: "",
+  month_date: '',
+  date: '',
+  category: '',
+  name: '',
   amount: 0,
-  remark: "",
-  flag: "",
-});
+  remark: '',
+  flag: ''
+})
 
 const stats = ref({
   byCategory: {} as Record<string, number>,
   total: 0,
-  count: 0,
-});
+  count: 0
+})
 
 const loadData = async (): Promise<void> => {
-  loading.value = true;
-  const params: Record<string, any> = {};
-  if (filterMonth.value) params.month_date = filterMonth.value + "-01";
-  if (filterCategory.value) params.category = filterCategory.value;
+  loading.value = true
+  const params: Record<string, any> = {}
+  if (filterMonth.value) params.month_date = filterMonth.value + '-01'
+  if (filterCategory.value) params.category = filterCategory.value
   await expenseIpc.findAll(
     Object.keys(params).length ? params : undefined,
     (resp: IpcResponse) => {
-      expenses.value = resp.data || [];
+      expenses.value = resp.data || []
     },
-    "查询失败",
-  );
-  loading.value = false;
-};
+    '查询失败'
+  )
+  loading.value = false
+}
 
 const loadCategories = async (): Promise<void> => {
   await expenseCategoryIpc.findAll(undefined, (resp: IpcResponse) => {
-    categories.value = resp.data || [];
-  });
-};
+    categories.value = resp.data || []
+  })
+}
 
 const loadStats = async (): Promise<void> => {
-  const params = filterMonth.value
-    ? { month_date: filterMonth.value + "-01" }
-    : undefined;
+  const params = filterMonth.value ? { month_date: filterMonth.value + '-01' } : undefined
   await expenseIpc.statistics(params, (resp: IpcResponse) => {
-    stats.value = resp.data || { byCategory: {}, total: 0, count: 0 };
-  });
-};
+    stats.value = resp.data || { byCategory: {}, total: 0, count: 0 }
+  })
+}
 
 const onFilterChange = (): void => {
-  loadData();
-  loadStats();
-};
+  loadData()
+  loadStats()
+}
 
 const openAdd = (): void => {
-  isEdit.value = false;
-  const now = new Date();
-  const y = now.getFullYear();
-  const m = String(now.getMonth() + 1).padStart(2, "0");
-  const d = String(now.getDate()).padStart(2, "0");
+  isEdit.value = false
+  const now = new Date()
+  const y = now.getFullYear()
+  const m = String(now.getMonth() + 1).padStart(2, '0')
+  const d = String(now.getDate()).padStart(2, '0')
   form.value = {
     id: 0,
     month_date: filterMonth.value || `${y}-${m}`,
     date: `${y}-${m}-${d}`,
-    category: "",
-    name: "",
+    category: '',
+    name: '',
     amount: 0,
-    remark: "",
-    flag: "",
-  };
-  showModal.value = true;
-};
+    remark: '',
+    flag: ''
+  }
+  showModal.value = true
+}
 
 const openEdit = (item: ExpenseItem): void => {
-  isEdit.value = true;
+  isEdit.value = true
   form.value = {
     id: item.id,
-    month_date: item.month_date ? item.month_date.slice(0, 7) : "",
-    date: item.date ? item.date.slice(0, 10) : "",
+    month_date: item.month_date ? item.month_date.slice(0, 7) : '',
+    date: item.date ? item.date.slice(0, 10) : '',
     category: item.category,
     name: item.name,
     amount: item.amount,
-    remark: item.remark || "",
-    flag: item.flag || "",
-  };
-  showModal.value = true;
-};
+    remark: item.remark || '',
+    flag: item.flag || ''
+  }
+  showModal.value = true
+}
 
 const handleSubmit = async (): Promise<void> => {
   if (!form.value.name || !form.value.category) {
     Notification.warning({
-      title: "请填写必要字段",
-      content: "名称和类别不能为空",
-    });
-    return;
+      title: '请填写必要字段',
+      content: '名称和类别不能为空'
+    })
+    return
   }
   const payload = {
     id: form.value.id,
-    month_date: String(form.value.month_date || "") + "-01",
-    date: String(form.value.date || ""),
-    category: String(form.value.category || ""),
-    name: String(form.value.name || ""),
+    month_date: String(form.value.month_date || '') + '-01',
+    date: String(form.value.date || ''),
+    category: String(form.value.category || ''),
+    name: String(form.value.name || ''),
     amount: Number(form.value.amount) || 0,
-    remark: String(form.value.remark || ""),
-    flag: String(form.value.flag || ""),
-  };
+    remark: String(form.value.remark || ''),
+    flag: String(form.value.flag || '')
+  }
 
   if (isEdit.value) {
     await expenseIpc.update(
       payload,
       async () => {
-        Notification.success("更新成功");
-        showModal.value = false;
-        await loadData();
-        await loadStats();
+        Notification.success('更新成功')
+        showModal.value = false
+        await loadData()
+        await loadStats()
       },
-      "更新失败",
-    );
+      '更新失败'
+    )
   } else {
-    const { id, ...rest } = payload;
+    const { id, ...rest } = payload
     await expenseIpc.create(
       rest,
       async () => {
-        Notification.success("创建成功");
-        showModal.value = false;
-        await loadData();
-        await loadStats();
+        Notification.success('创建成功')
+        showModal.value = false
+        await loadData()
+        await loadStats()
       },
-      "创建失败",
-    );
+      '创建失败'
+    )
   }
-};
+}
 
 const handleDelete = async (id: number): Promise<void> => {
   await expenseIpc.delete(
     { id },
     async () => {
-      Notification.success("删除成功");
-      await loadData();
-      await loadStats();
+      Notification.success('删除成功')
+      await loadData()
+      await loadStats()
     },
-    "删除失败",
-  );
-};
+    '删除失败'
+  )
+}
 
 const handleImport = async (): Promise<void> => {
-  const filePath = await window.api.selectExcel();
-  if (!filePath) return;
+  const filePath = await window.api.selectExcel()
+  if (!filePath) return
   await expenseIpc.importExcel(
     { filePath },
     async (resp: IpcResponse) => {
-      Notification.success(resp.message);
-      await loadData();
-      await loadCategories();
-      await loadStats();
+      Notification.success(resp.message)
+      await loadData()
+      await loadCategories()
+      await loadStats()
     },
-    "导入失败",
-  );
-};
+    '导入失败'
+  )
+}
 
 const formatMoney = (val: number): string => {
-  return val.toLocaleString("zh-CN", {
+  return val.toLocaleString('zh-CN', {
     minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  });
-};
+    maximumFractionDigits: 2
+  })
+}
 
 const columns = [
-  { title: "日期", dataIndex: "date", width: 120 },
-  { title: "类别", dataIndex: "category", width: 80 },
-  { title: "名称", dataIndex: "name", width: 150 },
-  { title: "金额", dataIndex: "amount", width: 100, slotName: "amount" },
-  { title: "备注", dataIndex: "remark", width: 150 },
-  { title: "标记", dataIndex: "flag", width: 100 },
-  { title: "操作", slotName: "actions", width: 120, fixed: "right" as const },
-];
+  { title: '日期', dataIndex: 'date', width: 120 },
+  { title: '类别', dataIndex: 'category', width: 80 },
+  { title: '名称', dataIndex: 'name', width: 150 },
+  { title: '金额', dataIndex: 'amount', width: 100, slotName: 'amount' },
+  { title: '备注', dataIndex: 'remark', width: 150 },
+  { title: '标记', dataIndex: 'flag', width: 100 },
+  { title: '操作', slotName: 'actions', width: 120, fixed: 'right' as const }
+]
 
 onMounted(() => {
-  loadData();
-  loadCategories();
-  loadStats();
-});
+  loadData()
+  loadCategories()
+  loadStats()
+})
 </script>
 
 <template>
@@ -237,9 +235,7 @@ onMounted(() => {
         allow-clear
         @change="onFilterChange"
       >
-        <a-option v-for="c in categories" :key="c.name" :value="c.name">{{
-          c.name
-        }}</a-option>
+        <a-option v-for="c in categories" :key="c.name" :value="c.name">{{ c.name }}</a-option>
       </a-select>
     </div>
 
@@ -248,11 +244,7 @@ onMounted(() => {
         <div class="stat-label">总计</div>
         <div class="stat-value">¥{{ formatMoney(stats.total) }}</div>
       </div>
-      <div
-        v-for="(amount, cat) in stats.byCategory"
-        :key="cat"
-        class="stat-card"
-      >
+      <div v-for="(amount, cat) in stats.byCategory" :key="cat" class="stat-card">
         <div class="stat-label">{{ cat }}</div>
         <div class="stat-value">¥{{ formatMoney(amount) }}</div>
       </div>
@@ -272,9 +264,7 @@ onMounted(() => {
         </span>
       </template>
       <template #actions="{ record }">
-        <a-button type="text" size="mini" @click="openEdit(record)"
-          >编辑</a-button
-        >
+        <a-button type="text" size="mini" @click="openEdit(record)">编辑</a-button>
         <a-popconfirm content="确认删除?" @ok="handleDelete(record.id)">
           <a-button type="text" status="danger" size="mini">删除</a-button>
         </a-popconfirm>
@@ -295,9 +285,7 @@ onMounted(() => {
         </a-form-item>
         <a-form-item label="类别">
           <a-select v-model="form.category" placeholder="选择类别">
-            <a-option v-for="c in categories" :key="c.name" :value="c.name">{{
-              c.name
-            }}</a-option>
+            <a-option v-for="c in categories" :key="c.name" :value="c.name">{{ c.name }}</a-option>
           </a-select>
         </a-form-item>
         <a-form-item label="名称">
