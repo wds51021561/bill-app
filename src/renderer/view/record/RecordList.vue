@@ -214,6 +214,9 @@ const handleAdd = async (): Promise<void> => {
     )
 }
 
+const getWorkflow = (id: number): WorkflowItem | undefined =>
+    workflows.value.find((w) => w.id === id)
+
 const formatDateTime = (val: string): string => {
     const d = new Date(val)
     const y = d.getFullYear()
@@ -225,6 +228,7 @@ const formatDateTime = (val: string): string => {
 }
 
 const columns = [
+    { title: '流程类型', slotName: 'workflow', width: 130 },
     { title: '标题', dataIndex: 'title', width: 200 },
     { title: '当前状态', slotName: 'status', width: 100 },
     { title: '更新时间', dataIndex: 'updated_at', width: 160, slotName: 'updated_at' },
@@ -263,6 +267,13 @@ onMounted(() => {
             :pagination="{ pageSize: 20, showTotal: true }"
             stripe
         >
+            <template #workflow="{ record }">
+                <span v-if="getWorkflow(record.workflow_id)"
+                    >{{ getWorkflow(record.workflow_id)?.icon }}
+                    {{ getWorkflow(record.workflow_id)?.name }}</span
+                >
+                <span v-else style="color: #999">-</span>
+            </template>
             <template #status="{ record }">
                 <a-tag v-if="record.current_segment" :color="record.current_segment.color">{{
                     record.current_segment.name
