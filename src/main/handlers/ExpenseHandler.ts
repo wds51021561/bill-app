@@ -41,7 +41,8 @@ export class ExpenseUpdateHandler implements IpcHandler {
       if (!existing) {
         return { status: IpcStatus.NOT_FOUND, message: '消费记录不存在' }
       }
-      const saved = await repo.save(data)
+      Object.assign(existing, data)
+      const saved = await repo.save(existing)
       return { status: IpcStatus.SUCCESS, message: '更新消费记录成功', data: toPlain(saved) }
     } catch (error) {
       return {

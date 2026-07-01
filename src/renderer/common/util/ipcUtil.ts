@@ -36,6 +36,15 @@ export const sendIpc = async (
     return
   }
 
+  if (resp.status === IpcStatus.NOT_FOUND) {
+    if (fail) {
+      fail(resp)
+    } else {
+      defNotFound(resp, errTip)
+    }
+    return
+  }
+
   if (fail) {
     fail(resp)
   } else {
@@ -50,6 +59,13 @@ const defErr = (resp: IpcResponse, errTip?: string): void => {
       content: resp.message + resp.error
     })
   }
+}
+
+const defNotFound = (resp: IpcResponse, errTip?: string): void => {
+  Notification.warning({
+    title: errTip || 'Not Found',
+    content: resp.message
+  })
 }
 
 const defFail = (resp: IpcResponse, errTip?: string): void => {
