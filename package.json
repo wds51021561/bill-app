@@ -69,7 +69,7 @@
     ],
     "win": {
       "executableName": "bill-app",
-      "targets": [
+      "target": [
         "nsis",
         "portable"
       ]
