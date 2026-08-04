@@ -8,3 +8,10 @@ out
 .vscode
 /build/
 /data/
+
+# PyQt 子项目
+__pycache__/
+*.pyc
+.venv/
+pyqt/.venv/
+
